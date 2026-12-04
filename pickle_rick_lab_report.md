@@ -250,7 +250,7 @@ The output displayed several files and directories located in `/var/www/html`, i
 - `login.php`
 - `portal.php`
 - `robots.txt`
-- 
+
 <div align="center">
   
 ![Figure 9: Web Root Directory Listing](reports/figure13_ls_output.png)

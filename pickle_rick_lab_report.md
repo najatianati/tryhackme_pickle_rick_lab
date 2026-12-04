@@ -285,17 +285,46 @@ This finding demonstrated that the application had insufficient command restrict
 
 This means that blocking individual commands is not an effective security measure when the application continues to allow alternative commands that perform the same function.
 
+
 ## B. Ingredient 2: User Home Directory (`/home/rick`)
 
-After retrieving the first ingredient, the next objective was to investigate other user directories on the Linux system.
+<div align="justify">
 
-The `/home` directory was examined using the following command:
+After successfully retrieving the first ingredient, the next objective was to investigate other user directories on the Linux system to locate the second ingredient. The investigation started by checking the current working directory to understand the location from which the commands were being executed.
+
+The following command was executed:
+
+</div>
+
+```bash
+pwd
+```
+
+<div align="center">
+
+![Figure 11: Current Working Directory Verification](reports/figure14_pwd.png)
+
+*Figure 11: Command Panel output showing the current working directory as `/var/www/html`.*
+
+</div>
+
+<div align="justify">
+
+The output confirmed that the current working directory was `/var/www/html`, which is the default web server directory. After confirming the current location, the next step was to examine the `/home` directory to identify the available user directories.
+
+The following command was executed:
+
+</div>
 
 ```bash
 ls /home
 ```
 
-The output displayed two user directories:
+<div align="justify">
+
+The output displayed two user directories, namely `rick` and `ubuntu`, as shown below:
+
+</div>
 
 ```text
 rick
@@ -304,21 +333,45 @@ ubuntu
 
 <div align="center">
 
-![Figure 11: Home Directory Listing](reports/figure10_ls_home.png)
+![Figure 12: Home Directory Listing](reports/figure10_ls_home.png)
 
-*Figure 11: Directory listing of /home showing the user directories rick and ubuntu.*
+*Figure 12: Command Panel output showing the user directories `rick` and `ubuntu` inside `/home`.*
 
 </div>
 
-The presence of the `rick` directory was relevant because the challenge involved finding additional ingredient information associated with the user.
+<div align="justify">
 
-The next step was to list the contents of `/home/rick` to identify any files that might contain the second ingredient.
-
-During the inspection, a file named `second ingredients` was discovered.
-
-Since the filename contained a space, quotation marks were used around the complete file path to ensure that the command interpreted it as a single filename.
+The presence of the `rick` directory was relevant because it provided another location to investigate for the required ingredient. Therefore, the contents of Rick's home directory were examined to identify any files that might contain useful information.
 
 The following command was executed:
+
+</div>
+
+```bash
+ls /home/rick
+```
+
+<div align="justify">
+
+The output revealed a file named `second ingredients` inside the directory. This discovery identified a possible location of the second ingredient and provided the filename required for the next step.
+
+</div>
+
+<div align="center">
+
+![Figure 13: Rick's Home Directory File Listing](reports/figure15_ls_rick.png)
+
+*Figure 13: Command Panel output showing the file `second ingredients` inside `/home/rick`.*
+
+</div>
+
+<div align="justify">
+
+After identifying the filename, the next step was to read its contents. Since the filename contained a space between the words, quotation marks were placed around the complete file path to ensure that the command interpreted it as a single filename.
+
+The following command was executed:
+
+</div>
 
 ```bash
 less "/home/rick/second ingredients"
@@ -326,19 +379,25 @@ less "/home/rick/second ingredients"
 
 <div align="center">
 
-![Figure 12: Ingredient 2 Execution Output](reports/figure11_ingredient2_output.png)
+![Figure 14: Ingredient 2 Execution Output](reports/figure11_ingredient2_output.png)
 
-*Figure 12: Command Panel output displaying Ingredient 2.*
+*Figure 14: Command Panel output displaying the contents of the second ingredient file.*
 
 </div>
 
-The command successfully displayed the file contents, revealing the second ingredient.
+<div align="justify">
+
+The command successfully displayed the contents of the file, revealing the second ingredient required to complete the challenge.
+
+</div>
 
 **Ingredient 2 Flag:** `1 jerry tear`
 
-This stage demonstrated the importance of checking different directories during system enumeration. By exploring the available user directories, it was possible to identify files that were not located in the main web server directory.
+<div align="justify">
 
-The second ingredient was successfully retrieved, and the investigation continued to locate the final ingredient stored in the root directory.
+This stage demonstrated the importance of performing directory enumeration when investigating a Linux system. By checking the available user directories and examining their contents, it was possible to identify files that were not located in the main web server directory. The second ingredient was successfully retrieved, allowing the investigation to proceed to the final stage of locating the third ingredient inside the root directory.
+
+</div>
 
 ---
 

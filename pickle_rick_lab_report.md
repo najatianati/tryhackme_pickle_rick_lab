@@ -403,45 +403,81 @@ This stage demonstrated the importance of performing directory enumeration when 
 
 # 6. System Privilege Escalation & Root Flag Extraction
 
-After retrieving the first two ingredients, the final objective was to locate the third ingredient, which was stored inside the root directory.
+<div align="justify">
 
-In Linux systems, the root account has the highest level of privileges and can access files and directories that are normally restricted to ordinary users.
+After successfully retrieving the first two ingredients, the final objective was to locate the third ingredient, which was stored inside the root directory.
 
-Since the Command Panel was operating under the `www-data` account, access to protected directories needed to be investigated.
+In Linux systems, the root account has the highest level of privileges and can access files and directories that are normally restricted to ordinary users. Since the Command Panel was operating under the `www-data` account, the next step was to investigate whether this account had permission to perform administrative operations.
 
-The first step was to check the sudo permissions available to the current account.
+The first step was to check the sudo permissions available to the current account. The `sudo -l` command was used to display the commands that the current user was allowed to execute with elevated privileges.
 
 The following command was executed:
+
+</div>
 
 ```bash
 sudo -l
 ```
 
-The output indicated that the `www-data` account had passwordless sudo privileges for all commands:
+<div align="center">
+
+![Figure 15: Sudo Permission Enumeration](reports/figure17_sudo_permissions.png)
+
+*Figure 15: Command Panel output showing the sudo permissions assigned to the www-data account.*
+
+</div>
+
+<div align="justify">
+
+The output indicated that the `www-data` account had permission to execute commands using sudo without requiring a password. The following entry was displayed:
+
+</div>
 
 ```text
 (ALL : ALL) ALL
 ```
 
-This finding was important because it meant that the account could execute commands with elevated privileges without providing an additional password.
+<div align="justify">
+
+This finding was important because it showed that the account had unrestricted sudo permissions. In other words, the `www-data` account could execute commands with elevated privileges, including commands that required root-level access.
 
 From a security perspective, allowing a web server account to execute unrestricted sudo commands creates a serious security risk. If an attacker gains control of the web application, they may also be able to use the account's sudo permissions to access sensitive system resources.
 
-In this challenge, the sudo permissions provided a way to access the root directory and retrieve the final ingredient.
+After identifying these permissions, the next step was to investigate the contents of the root directory to locate the final ingredient.
+
+</div>
 
 ## A. Accessing the Root Directory
 
-After identifying the available sudo permissions, the following command was executed to list the contents of the root directory:
+<div align="justify">
+
+Since the `www-data` account had sudo privileges, the `ls` command was executed with sudo to list the contents of the `/root` directory.
+
+The following command was executed:
+
+</div>
 
 ```bash
 sudo ls /root
 ```
 
-The output displayed a file named `3rd.txt`.
+<div align="center">
 
-This indicated that the final ingredient was stored inside a directory that normally requires administrative privileges to access.
+![Figure 16: Root Directory Listing](reports/figure16_root_directory.png)
 
-To read the file, the following command was executed:
+*Figure 16: Command Panel output showing the file `3rd.txt` inside the root directory using sudo privileges.*
+
+</div>
+
+<div align="justify">
+
+The output displayed a file named `3rd.txt`. This discovery indicated that the final ingredient was stored inside the root directory, which is normally restricted to users without sufficient administrative permissions.
+
+After identifying the filename, the next step was to read the file contents using the `less` command with sudo privileges.
+
+The following command was executed:
+
+</div>
 
 ```bash
 sudo less /root/3rd.txt
@@ -449,19 +485,29 @@ sudo less /root/3rd.txt
 
 <div align="center">
 
-![Figure 13: Ingredient 3 Execution Output](reports/figure12_ingredient3_output.png)
+![Figure 17: Ingredient 3 Execution Output](reports/figure12_ingredient3_output.png)
 
-*Figure 13: Superuser command execution output displaying Ingredient 3.*
+*Figure 17: Command Panel output displaying the contents of the third ingredient file.*
 
 </div>
 
-The command successfully displayed the contents of the file, revealing the third and final ingredient.
+<div align="justify">
+
+The command successfully displayed the contents of the file, revealing the third and final ingredient required to complete the challenge.
+
+</div>
 
 **Ingredient 3 Flag:** `fleeb juice`
 
+<div align="justify">
+
 The successful execution of these commands demonstrated that the sudo permissions assigned to the `www-data` account allowed access to protected root-owned files.
 
-This confirmed that the target system contained a privilege escalation weakness. Instead of requiring a separate vulnerability to obtain administrative access, the existing sudo configuration allowed the compromised web server account to perform privileged operations.
+This confirmed that the target system contained a serious privilege escalation weakness. Instead of requiring a separate vulnerability to obtain access to the protected files, the existing sudo configuration allowed the compromised web server account to perform privileged operations.
+
+As a result, the third ingredient was successfully retrieved, completing the final objective of the Pickle Rick CTF challenge.
+
+</div>
 
 ---
 

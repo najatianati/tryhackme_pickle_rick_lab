@@ -49,4 +49,4 @@ This repository contains the penetration testing documentation for the **Pickle 
 
 All step-by-step procedures, commands, and inline screenshots are documented directly in Markdown:
 
-**[Full Lab 5 Report (`pickle_rick_lab_report.md`)](pickle_rick_lab_report.md)**
+**[Full Lab 5 Report (`pickle_rick_lab_report.md`)](./pickle_rick_lab_report.md)**
